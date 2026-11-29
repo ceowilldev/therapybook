@@ -1,0 +1,4 @@
+data/
+KILL
+__pycache__/
+schemas/active_*.json

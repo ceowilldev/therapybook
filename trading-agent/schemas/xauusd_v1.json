@@ -1,0 +1,50 @@
+{
+  "version": "xauusd-v1",
+  "created": "2026-11-29",
+  "status": "candidate-unvalidated",
+  "note": "Theses are drawn from the dated research in docs/RESEARCH_XAUUSD_2026-11-29.md. No backtest has been run yet. Gate G4 (paper shadow) must pass before any of these can trade live.",
+  "decisions": [
+    {"name": "regime", "type": "choice", "options": ["trending", "mean_reverting", "high_vol", "crisis"]},
+    {"name": "direction", "type": "choice", "options": ["long", "short", "neutral"]},
+    {"name": "toxic_flow", "type": "bool"},
+    {"name": "setup_quality", "type": "score", "min": 0, "max": 3},
+    {"name": "risk_state", "type": "choice", "options": ["safe", "near_limit", "reduce"]}
+  ],
+  "setups": [
+    {
+      "id": "S1_trend_short_below_200dma",
+      "allowed_directions": ["short"],
+      "stop_usd": 18.0,
+      "target_usd": 36.0,
+      "context": "XAUUSD playbook S1. Macro backdrop: 10y real yields near 2.8%, USD near multi-month highs, Fed expected to hike again Dec 9. Price below 21/100/200-day SMAs. Score quality high only when a rally into resistance stalls: positive r15m fading, imbalance turning negative, dxy1h positive. Direction should be short or neutral."
+    },
+    {
+      "id": "S2_capitulation_reversal_long",
+      "allowed_directions": ["long"],
+      "stop_usd": 25.0,
+      "target_usd": 60.0,
+      "context": "XAUUSD playbook S2. Gold hit a 15-month low near 3425 in late Nov 2026 after a ~38% drawdown from the ~5500 high. Central banks bought ~321t in Q3 2026 and ETF holdings were at record highs. Score quality high only on a liquidity sweep below a prior low that is reclaimed: sharp negative r15m then strong positive imbalance, ry10bp falling, dxy1h negative. Direction should be long or neutral."
+    },
+    {
+      "id": "S3_london_range_breakout",
+      "allowed_directions": ["long", "short"],
+      "stop_usd": 12.0,
+      "target_usd": 24.0,
+      "context": "XAUUSD playbook S3. Intraday. Asia session ranges in gold often break during London or the London/NY overlap. Score quality high only when sess is london or overlap, rv1m is expanding vs rv15m, the move has follow-through in imbalance, and spread is tight. Direction follows the break."
+    },
+    {
+      "id": "S4_post_event_fade",
+      "allowed_directions": ["long", "short"],
+      "stop_usd": 20.0,
+      "target_usd": 30.0,
+      "context": "XAUUSD playbook S4. After a tier-1 US release (CPI, NFP, FOMC) the first spike in gold often partially retraces once spreads normalise. Only relevant 30 to 120 minutes after the event. Score quality high only if spread has normalised, imbalance opposes the initial spike, and ry10bp did not confirm the spike. Direction fades the spike."
+    },
+    {
+      "id": "S5_yield_divergence",
+      "allowed_directions": ["long", "short"],
+      "stop_usd": 20.0,
+      "target_usd": 40.0,
+      "context": "XAUUSD playbook S5. Gold has been trading inversely to 10y real yields and the dollar. Score quality high only when gold diverges from a clear same-day move in ry10bp and dxy1h (e.g. yields down, dollar down, gold flat or lower), betting on convergence. Direction is toward convergence."
+    }
+  ]
+}
